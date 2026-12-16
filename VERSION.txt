@@ -1,5 +1,6 @@
-Version 42 — Duty Swap System
-Base: V41 no attendance + 25-minute reminder patch
-New: Duty Swap tab, secure Supabase SQL/RPC, flexible slot coverage, locked equal-slot reciprocal exchange, requester availability, verified contacts, live accepted dashboard and mutual reversal.
-Attendance Sheet Generator remains removed.
-Unconfigured backend is explicitly marked inactive; deployment requires Supabase setup.
+Version 42.1 — Faculty-directory email eligibility update
+Base: Version 42 Duty Swap System
+Source: Final Examination Fall 2026, 17–24 December 2026
+Change: Authorize verified emails listed in faculty-list.pdf regardless of domain; no sign-in domain restriction; restore all 166 exact faculty contacts in private seed.
+Preserves: public open and accepted boards, flexible and locked swaps, mutual confirmation, Annex status, existing roster and 25-minute reminders, all other pages.
+No Supabase credentials included.

@@ -31,7 +31,7 @@ function notify(message,error=false){
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function clearNotice(){const el=$('#swapToast');el.classList.add('hidden');el.textContent='';}
-function requireFaculty(){if(canParticipate())return true;notify(!state.rosterAligned?'The published roster differs from the online duty database, or verification is unavailable. Swaps are paused until the site administrator resolves this.':'Sign in with a faculty email listed in the official faculty directory.',true);return false;}
+function requireFaculty(){if(canParticipate())return true;notify(!state.rosterAligned?'The published roster differs from the online duty database, or verification is unavailable. Swaps are paused until the site administrator resolves this.':'Sign in with an email address listed for you in the approved faculty directory.',true);return false;}
 async function rpc(method,params={}){
  if(!state.db)throw new Error('The online Duty Swap database is not connected.');
  const {data,error}=await state.db.rpc(method,params);
@@ -303,12 +303,12 @@ async function startLoginGoogle(){
 async function startEmailLogin(event){
  event.preventDefault();if(!state.db)return;
  const email=$('#swapEmail').value.trim().toLowerCase();
- if(!email.endsWith('@diu.edu.bd')&&!email.endsWith('@daffodilvarsity.edu.bd')){
-   notify('Use your institutional faculty email address.',true);return;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+   notify('Enter a valid email address from your approved faculty list.',true);return;
  }
  const redirectTo=SWAP_CONFIG.redirectUrl||new URL('./swap.html',location.href).href;
  const {error}=await state.db.auth.signInWithOtp({email,options:{emailRedirectTo:redirectTo,shouldCreateUser:true}});
- if(error)notify(error.message,true);else notify('Check your university email for a sign-in link. Your address must also appear in the verified faculty registry.');
+ if(error)notify(error.message,true);else notify('Check the email address you entered for a sign-in link. Access requires an exact match with the verified faculty list.');
 }
 function wireActions(){
  $$('.swap-tab').forEach(tab=>tab.addEventListener('click',()=>showView(tab.dataset.view)));
