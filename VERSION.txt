@@ -1,0 +1,5 @@
+Version 42 — Duty Swap System
+Base: V41 no attendance + 25-minute reminder patch
+New: Duty Swap tab, secure Supabase SQL/RPC, flexible slot coverage, locked equal-slot reciprocal exchange, requester availability, verified contacts, live accepted dashboard and mutual reversal.
+Attendance Sheet Generator remains removed.
+Unconfigured backend is explicitly marked inactive; deployment requires Supabase setup.

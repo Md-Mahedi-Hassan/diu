@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="theme-color" content="#f4f6f1">
+  <meta name="description" content="CSE faculty duty coverage and mutual examination-duty exchange board.">
+  <title>Duty Swap · Invigilation Duty Finder</title>
+  <link rel="stylesheet" href="./styles.css?v=42">
+  <link rel="stylesheet" href="./swap.css?v=42">
+  <link rel="stylesheet" href="./site-video-background-v30.css?v=42">
+</head>
+<body>
+  <video class="site-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="./diu.mp4?v=42" type="video/mp4"></video>
+  <div class="site-bg-freeze-photo" aria-hidden="true"></div><div class="site-video-overlay" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">CSE</span><span><strong>Invigilation Duty Finder</strong><small>Department of CSE</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="./index.html">Duty Roster</a>
+      <a href="./guidelines.html">Examination Guidelines</a>
+      <a href="./committee.html">Exam Committee</a>
+      <a class="active" href="./swap.html" aria-current="page">Duty Swap</a>
+    </nav>
+    <div class="header-actions">
+      <span class="data-status" id="swapStatus"><i></i> Connecting</span>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span class="theme-track"><i></i></span><span class="theme-label">Light</span></button>
+    </div>
+  </header>
+  <main class="content-main swap-main">
+    <section class="page-heading swap-heading">
+      <p class="eyebrow">Faculty coordination</p>
+      <h1>Duty Swap</h1>
+      <p>Request coverage, offer an equal-slot exchange, and track confirmed invigilation changes. No committee approval is required.</p>
+    </section>
+    <section class="swap-notice swap-notice-warning hidden" id="swapSetupNotice" role="status"></section>
+    <section class="swap-notice hidden" id="swapToast" role="status" aria-live="polite"></section>
+    <section class="swap-signin-panel" id="swapAuthPanel">
+      <div class="swap-signin-copy"><span class="swap-kicker">Faculty sign-in</span><h2 id="swapAuthTitle">Sign in to participate</h2><p id="swapAuthDetail">Everyone can view the requests and accepted dashboard. Only verified faculty may create requests, view personal contact details, or accept a duty.</p></div>
+      <div id="swapSignedOut" class="swap-auth-controls">
+        <button class="swap-button" type="button" id="swapGoogle">Continue with Google</button>
+        <div class="swap-or">or receive an email sign-in link</div>
+        <form id="swapOtpForm" class="swap-inline-form"><label class="sr-only" for="swapEmail">University email</label><input id="swapEmail" type="email" placeholder="your.name@diu.edu.bd" autocomplete="email" required><button class="swap-secondary" type="submit">Send link</button></form>
+      </div>
+      <div id="swapSignedIn" class="swap-signed-in hidden"><span id="swapIdentity"></span><button class="swap-secondary" type="button" id="swapSignOut">Sign out</button></div>
+    </section>
+    <div class="swap-actions">
+      <div class="swap-view-tabs" role="tablist" aria-label="Duty Swap views">
+        <button type="button" role="tab" class="swap-tab active" data-view="open" aria-selected="true">Available requests <span id="swapOpenCount" class="swap-count">0</span></button>
+        <button type="button" role="tab" class="swap-tab" data-view="accepted" aria-selected="false">Accepted dashboard</button>
+        <button type="button" role="tab" class="swap-tab" data-view="mine" aria-selected="false">My requests</button>
+      </div>
+      <button class="swap-button" type="button" id="swapShowCreate" disabled>+ Create request</button>
+    </div>
+    <section class="swap-view" data-panel="open" id="swapOpenPanel" role="tabpanel">
+      <div class="swap-toolbar"><div><h2>Available duty requests</h2><p>Contact the requester before accepting. Individual slots remain available until each is accepted.</p></div><button type="button" class="swap-secondary" id="swapRefresh">Refresh</button></div>
+      <div id="swapOpenList" class="swap-card-list"><div class="swap-empty">Connecting to the request board...</div></div>
+    </section>
+    <section class="swap-view hidden" data-panel="accepted" id="swapAcceptedPanel" role="tabpanel">
+      <div class="swap-toolbar"><div><h2>Mutually accepted duties</h2><p>Public reference register, organized by examination date and slot. Reciprocal exchanges show both directions.</p></div></div>
+      <div class="swap-filter-bar"><label>Exam date <input id="swapAcceptedDate" type="date"></label><label>Slot <select id="swapAcceptedSlot"><option value="">All slots</option><option>A</option><option>B</option><option>C</option></select></label><button class="swap-secondary" type="button" id="swapClearFilters">Clear filters</button></div>
+      <div class="swap-table-wrap"><table class="swap-table"><thead><tr><th>Date · Slot</th><th>Original faculty</th><th>Covered by</th><th>Building</th><th>Agreement</th></tr></thead><tbody id="swapAcceptedRows"><tr><td colspan="5" class="swap-empty">No accepted arrangements yet.</td></tr></tbody></table></div>
+    </section>
+    <section class="swap-view hidden" data-panel="mine" id="swapMinePanel" role="tabpanel">
+      <div class="swap-toolbar"><div><h2>My swap activity</h2><p>View your open requests, incoming offers and agreed arrangements. Both parties must agree to reverse an accepted change.</p></div></div>
+      <div id="swapMineList" class="swap-card-list"><div class="swap-empty">Sign in to view your requests.</div></div>
+    </section>
+    <section class="swap-form-panel hidden" id="swapCreatePanel" aria-labelledby="swapCreateTitle">
+      <div class="swap-form-top"><div><p class="eyebrow">New request</p><h2 id="swapCreateTitle">Create duty request</h2></div><button type="button" class="swap-secondary" id="swapCloseCreate">Cancel</button></div>
+      <form id="swapCreateForm">
+        <div class="swap-form-section"><span class="swap-step">01</span><div><h3>Choose your assigned duties</h3><p>Choose a date and exactly which original slots you want covered or exchanged.</p>
+          <label class="swap-field">My duty date<select id="swapOwnDate" required></select></label>
+          <div id="swapOwnSlots" class="swap-slot-checks"></div>
+        </div></div>
+        <div class="swap-form-section"><span class="swap-step">02</span><div><h3>Set the exchange condition</h3><div class="swap-choice-list">
+          <label class="swap-choice"><input type="radio" name="swapMode" value="flexible" checked><span><strong>Flexible coverage</strong><small>Each selected slot can be accepted separately; no return duty is required.</small></span></label>
+          <label class="swap-choice"><input type="radio" name="swapMode" value="locked"><span><strong>Locked equal-number exchange</strong><small>All selected duties are exchanged together for the same number of another faculty member's slots on a different day. Both parties confirm.</small></span></label>
+        </div>
+        <label class="swap-check-line hidden" id="swapWholeDayWrap"><input type="checkbox" id="swapWholeDay" checked> Lock all of my assigned slots on this date (whole-day package)</label>
+        </div></div>
+        <div class="swap-form-section"><span class="swap-step">03</span><div><h3>Preferred dates and available slots</h3><p>State when you are available to take duties in return. Required for a locked exchange; optional for flexible coverage.</p>
+          <div class="swap-availability-entry"><label class="swap-field">Alternate date<input id="swapAvailableDate" type="date"></label>
+            <label class="swap-field">Priority<select id="swapAvailablePriority"><option value="preferred">Preferred date</option><option value="available">Also available</option></select></label></div>
+          <div class="swap-slot-checks" id="swapAvailableSlots"><label><input type="checkbox" value="A"> Slot A</label><label><input type="checkbox" value="B"> Slot B</label><label><input type="checkbox" value="C"> Slot C</label></div>
+          <button type="button" class="swap-secondary" id="swapAddAvailability">+ Add date &amp; slots</button>
+          <div id="swapAvailabilityList" class="swap-availability-list"></div>
+        </div></div>
+        <div class="swap-form-section"><span class="swap-step">04</span><div><h3>Final details</h3><label class="swap-field">Optional note<textarea id="swapNote" rows="3" maxlength="450" placeholder="Example: Available to exchange after discussing by phone."></textarea></label>
+          <div class="swap-inline-info">Your name and initials come from your verified faculty profile. Contact information is shared only with signed-in, verified faculty.</div>
+          <button class="swap-button" type="submit" id="swapSubmitRequest">Publish request</button>
+        </div></div>
+      </form>
+    </section>
+  </main>
+  <footer class="developer-footer"><a href="https://www.facebook.com/mehedihasan.tishan" target="_blank" rel="noopener noreferrer">Developed by Md. Mahedi Hassan</a></footer>
+  <div class="swap-modal-layer hidden" id="swapModal" role="dialog" aria-modal="true" aria-labelledby="swapModalTitle"><div class="swap-modal"><div class="swap-modal-head"><h2 id="swapModalTitle">Confirm</h2><button class="swap-secondary" type="button" id="swapCloseModal" aria-label="Close dialog">Close</button></div><div id="swapModalBody"></div></div></div>
+  <script type="module" src="./theme.js?v=42"></script>
+  <script type="module" src="./swap.js?v=42"></script>
+  <script type="module" src="./site-video-fallback-v38.js?v=42"></script>
+</body>
+</html>
